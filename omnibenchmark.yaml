@@ -1,2 +1,2 @@
-entrypoint:
+entrypoints:
   default: run_metilene.R
