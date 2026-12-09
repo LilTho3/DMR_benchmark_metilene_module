@@ -1,5 +1,4 @@
 library(argparse) 
-library(system2) 
 
 parser <- ArgumentParser(description = "Benchmarking entrypoint")
 
@@ -41,6 +40,6 @@ name <- args$name
 
 system2(
     command = "./metilene_v0.2-9/metilene",
-    args = c("-a", "BL", "-b", "FL", input_dir),
-    stdout = paste0(input_dir, "/metilene_DMRs.bed")
+    args = c("-a", "BL", "-b", "FL", data),
+    stdout = "metilene_DMRs.bed"
 )
