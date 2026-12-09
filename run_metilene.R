@@ -40,6 +40,6 @@ name <- args$name
 
 system2(
     command = "./metilene_v0.2-9/metilene",
-    args = c("-a", "BL", "-b", "FL", data),
+    args = c("-a", "BL", "-b", "FL", "-i", data),
     stdout = "metilene_DMRs.bed"
 )
