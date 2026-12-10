@@ -1,5 +1,4 @@
 library(argparse) 
-stop("DEBUG: NEW VERSION OF METILENE SCRIPT")
 parser <- ArgumentParser(description = "Benchmarking entrypoint")
 
 parser$add_argument("--output_dir", "-o", dest = "output_dir", type = "character",
@@ -26,6 +25,13 @@ print(untar(
     list = TRUE,
     tar = "internal"
 ))
+stop(
+    "Extracted contents:\n",
+    paste(
+        list.files(input_dir, recursive = TRUE),
+        collapse = "\n"
+    )
+)
 untar(tarfile = args$data,exdir = input_dir, tar = "internal") #input data is .tar.gz !!
 print(list.files(
     input_dir,
