@@ -20,7 +20,7 @@ args <- parser$parse_args()
 #INPUT FILE
 input_dir <- tempfile(pattern = "dataset_") #create temporary extraction directory
 dir.create(input_dir)
-untar(tarfile = args$data,exdir = input_dir) #input data is .tar.gz !!
+untar(tarfile = args$data,exdir = input_dir, tar = "internal") #input data is .tar.gz !!
 
 
 metilene_dir <- file.path(input_dir, "simulatedDMRS")
