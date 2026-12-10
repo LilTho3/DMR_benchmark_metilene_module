@@ -1,45 +1,71 @@
 library(argparse) 
-
 parser <- ArgumentParser(description = "Benchmarking entrypoint")
 
+parser$add_argument("--output_dir", "-o", dest = "output_dir", type = "character",
+  help = "output directory where files will be saved", default = getwd(), required = TRUE)
+  
+parser$add_argument("--name", "-n", dest = "name", type = "character",
+  help = "name of the module", required = TRUE)
+  
+parser$add_argument("--data", "-d", dest = "data", type = "character",
+  help = "input data file", required = TRUE)
 
-parser$add_argument(
-  "--output_dir", "-o",
-  dest = "output_dir", type = "character",
-  help = "output directory where files will be saved",
-  default = getwd(), required = TRUE
-)
-parser$add_argument(
-  "--name", "-n",
-  dest = "name", type = "character",
-  help = "name of the module",
-  required = TRUE
-)
-parser$add_argument(
-  "--input_dir", "-i",
-  dest = "input_dir", type = "character",
-  help = "input directory containing raw data",
-  required = TRUE
-)
-parser$add_argument(
-    "--output", 
-    action = "append", 
-    default = character(0),
-    help = "key=path, repeatable (e.g. data.neurons=/path/file)"
-)
+parser$add_argument("--output", action = "append", default = character(0),
+	help = "key=path, repeatable (e.g. data.neurons=/path/file)")
+
 
 # get arguments
 args <- parser$parse_args()
-input_dir <- args$input_dir
-output_dir <- args$output_dir
-name <- args$name
+
+#INPUT FILE
+input_dir <- tempfile(pattern = "dataset_") #create temporary extraction directory
+dir.create(input_dir)
+untar(tarfile = args$data,exdir = input_dir) #input data is .tar.gz !!
 
 
+metilene_dir <- file.path(input_dir, "simulatedDMRS")
+files <- list.files(
+    metilene_dir,
+    pattern = "\\.metilene$",
+    full.names = TRUE  #already includes the rest of the path file 
+)
+data_file <- files[1]
+
+
+if (!file.exists(data_file)) {
+    stop("Metilene input file not found")
+}
+
+#GROUP NAMES
+header <- strsplit(readLines(data_file, n = 1), "\t")[[1]]
+samples <- header[-c(1, 2)]
+groups <- unique(sub("[0-9]+$", "", samples))
+
+group1_name <- groups[1]
+group2_name <- groups[2]
+
+#OUTPUT PATH
+#Because args$output currentlt looks like yamloutputid_actualpath 
+output_file_path <- sub("^methods\\.called_DMRs=","",unlist(args$output))
+output_dir <- dirname(output_file_path) #we overwrite the above --outputdir just to make sure we store things in the same location 
 
 #Run metilene 
-
+bed_file <- file.path(output_dir, "metilene_DMRs.bed")
 system2(
     command = "./metilene_v0.2-9/metilene",
-    args = c("-a", "BL", "-b", "FL", "-i", data),
-    stdout = "metilene_DMRs.bed"
+    args = c("-a", group1_name, "-b", group2_name, data_file),
+    stdout = bed_file
 )
+
+#Zip outputs to format expected by the master yaml 
+
+#MAY NEED EXTRA POSTPROCESSING TO GET TO ONE FORMAT REGARDLESS OF METHOD 
+
+system2(
+    command = "gzip",
+    args = c("-c", shQuote(bed_file)),
+    stdout = output_file_path
+)
+
+unlink(bed_file)
+unlink(input_dir, recursive = TRUE)
