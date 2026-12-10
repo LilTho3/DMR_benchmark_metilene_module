@@ -20,15 +20,8 @@ args <- parser$parse_args()
 #INPUT FILE
 input_dir <- tempfile(pattern = "dataset_") #create temporary extraction directory
 dir.create(input_dir)
-print(untar(
-    tarfile = args$data,
-    list = TRUE,
-    tar = "internal"
-))
-stop(
-    "Extracted contents:\n",
-    input_dir)
-)
+print(file.path(input_dir))
+
 untar(tarfile = args$data,exdir = input_dir, tar = "internal") #input data is .tar.gz !!
 print(list.files(
     input_dir,
