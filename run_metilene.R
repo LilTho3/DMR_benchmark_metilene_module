@@ -23,13 +23,12 @@ dir.create(input_dir)
 untar(tarfile = args$data,exdir = input_dir, tar = "internal") #input data is .tar.gz !!
 
 
-metilene_dir <- file.path(input_dir, "simulatedDMRS")
-files <- list.files(
-    metilene_dir,
-    pattern = "\\.metilene$",
-    full.names = TRUE  #already includes the rest of the path file 
-)
-data_file <- files[1]
+#metilene_dir <- file.path(input_dir, "simulatedDMRS")
+#files <- list.files(metilene_dir,pattern = "\\.metilene$", full.names = TRUE)
+#data_file <- files[1]
+#already includes the rest of the path file 
+
+data_file <- file.path(input_dir, "metilene/metilene.tsv")
 
 
 if (!file.exists(data_file)) {
