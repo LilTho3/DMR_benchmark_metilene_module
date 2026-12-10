@@ -1,4 +1,5 @@
 library(argparse) 
+options(warn = 1)
 parser <- ArgumentParser(description = "Benchmarking entrypoint")
 
 parser$add_argument("--output_dir", "-o", dest = "output_dir", type = "character",
@@ -20,7 +21,14 @@ args <- parser$parse_args()
 #INPUT FILE
 input_dir <- tempfile(pattern = "dataset_") #create temporary extraction directory
 dir.create(input_dir)
-print(file.path(input_dir))
+
+archive_contents <- untar(
+    args$data,
+    list = TRUE,
+    tar = "internal"
+)
+
+print(archive_contents)
 
 untar(tarfile = args$data,exdir = input_dir, tar = "internal") #input data is .tar.gz !!
 print(list.files(
@@ -35,12 +43,25 @@ print(list.files(
 #data_file <- files[1]
 #already includes the rest of the path file 
 
-data_file <- file.path(input_dir, "metilene/metilene.tsv")
+#data_file <- file.path(input_dir, "metilene/metilene.tsv")
+#this doesn't work because the archive was set up with absolute paths so somehow when i untar it contains my whole architecture ?
+
+#if (!file.exists(data_file)) {stop("Metilene input file not found")}
 
 
-if (!file.exists(data_file)) {
-    stop("Metilene input file not found")
+files <- list.files(
+    path = input_dir,
+    pattern = "^metilene\\.tsv$",
+    recursive = TRUE,
+    full.names = TRUE
+)
+
+if (length(files) != 1) {
+    stop("Expected exactly one metilene.tsv file, found ",
+         length(files))
 }
+
+data_file <- files[1]
 
 #GROUP NAMES
 header <- strsplit(readLines(data_file, n = 1), "\t")[[1]]
