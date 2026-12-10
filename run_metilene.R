@@ -1,4 +1,5 @@
 library(argparse) 
+stop("DEBUG: NEW VERSION OF METILENE SCRIPT")
 parser <- ArgumentParser(description = "Benchmarking entrypoint")
 
 parser$add_argument("--output_dir", "-o", dest = "output_dir", type = "character",
