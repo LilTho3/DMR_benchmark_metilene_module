@@ -27,10 +27,7 @@ print(untar(
 ))
 stop(
     "Extracted contents:\n",
-    paste(
-        list.files(input_dir, recursive = TRUE),
-        collapse = "\n"
-    )
+    input_dir)
 )
 untar(tarfile = args$data,exdir = input_dir, tar = "internal") #input data is .tar.gz !!
 print(list.files(
