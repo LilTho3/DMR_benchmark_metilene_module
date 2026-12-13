@@ -40,7 +40,13 @@ print(list.files(
 
 #Recursively look for the 'metilene' directory inside the archive (avoid issues with unzipping that includes a big 'neurons' directory at the root) 
 
+# Find all extracted directories
+dirs <- list.dirs(path = input_dir, recursive = TRUE, full.names = TRUE)
+
+# Select the metilene directory
+metilene_dir <- dirs[basename(dirs) == "metilene"]
 if (length(metilene_dir) != 1) {stop("Expected exactly one metilene directory, found ",length(metilene_dir))}
+
 # Retrieve files inside the directory
 files <- list.files(path = metilene_dir, full.names = TRUE)
 # Exclude any subdirectories
