@@ -38,30 +38,18 @@ print(list.files(
     include.dirs = TRUE
 ))
 
-#metilene_dir <- file.path(input_dir, "simulatedDMRS")
-#files <- list.files(metilene_dir,pattern = "\\.metilene$", full.names = TRUE)
-#data_file <- files[1]
-#already includes the rest of the path file 
+#Recursively look for the 'metilene' directory inside the archive (avoid issues with unzipping that includes a big 'neurons' directory at the root) 
 
-#data_file <- file.path(input_dir, "metilene/metilene.tsv")
-#this doesn't work because the archive was set up with absolute paths so somehow when i untar it contains my whole architecture ?
-
-#if (!file.exists(data_file)) {stop("Metilene input file not found")}
-
-
-files <- list.files(
-    path = input_dir,
-    pattern = "^metilene\\.tsv$",
-    recursive = TRUE,
-    full.names = TRUE
-)
-
+if (length(metilene_dir) != 1) {stop("Expected exactly one metilene directory, found ",length(metilene_dir))}
+# Retrieve files inside the directory
+files <- list.files(path = metilene_dir, full.names = TRUE)
+# Exclude any subdirectories
+files <- files[!dir.exists(files)]
 if (length(files) != 1) {
-    stop("Expected exactly one metilene.tsv file, found ",
-         length(files))
-}
+    stop("Expected exactly one file in the metilene directory, found ",length(files))}
 
 data_file <- files[1]
+
 
 #GROUP NAMES
 header <- strsplit(readLines(data_file, n = 1), "\t")[[1]]
