@@ -49,10 +49,10 @@ if (length(metilene_dir) != 1) {stop("Expected exactly one metilene directory, f
 
 # Retrieve files inside the directory
 files <- list.files(path = metilene_dir, full.names = TRUE)
-# Exclude any subdirectories
-files <- files[!dir.exists(files)]
+files <- files[basename(files) == "metilene.tsv"]
+
 if (length(files) != 1) {
-    stop("Expected exactly one file in the metilene directory, found ",length(files))}
+    stop("Expected exactly one metilene.tsv file in the metilene directory, found ",length(files))}
 
 data_file <- files[1]
 
