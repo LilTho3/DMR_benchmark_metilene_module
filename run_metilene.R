@@ -25,7 +25,7 @@ dir.create(input_dir)
 archive_contents <- untar(
     args$data,
     list = TRUE,
-    tar = Sys.which("tar")
+    tar = "internal"
 )
 
 print(archive_contents)
