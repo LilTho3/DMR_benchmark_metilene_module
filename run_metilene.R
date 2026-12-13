@@ -22,21 +22,8 @@ args <- parser$parse_args()
 input_dir <- tempfile(pattern = "dataset_") #create temporary extraction directory
 dir.create(input_dir)
 
-archive_contents <- untar(
-    args$data,
-    list = TRUE,
-    tar = "internal"
-)
-
-print(archive_contents)
-
 untar(tarfile = args$data,exdir = input_dir, tar = "internal") #input data is .tar.gz !!
-print(list.files(
-    input_dir,
-    recursive = TRUE,
-    full.names = TRUE,
-    include.dirs = TRUE
-))
+print(list.files(input_dir, recursive = TRUE, full.names = TRUE, include.dirs = TRUE)) #for debugging 
 
 #Recursively look for the 'metilene' directory inside the archive (avoid issues with unzipping that includes a big 'neurons' directory at the root) 
 
