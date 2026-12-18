@@ -58,22 +58,21 @@ output_file_path <- sub("^methods\\.called_DMRs=","",unlist(args$output))
 output_dir <- dirname(output_file_path) #we overwrite the above --outputdir just to make sure we store things in the same location 
 
 #Run metilene 
-bed_file <- file.path(output_dir, "metilene_DMRs.bed")
+metil_out_file <- file.path(output_dir, "metilene_DMRs.bed")
 system2(
     command = "./metilene_v0.2-9/metilene",
     args = c("-a", group1_name, "-b", group2_name, data_file),
-    stdout = bed_file
+    stdout = metil_out_file
 )
 
-#Zip outputs to format expected by the master yaml 
+#Outputs in metil_out_file in output directory
+#EXTRA POSTPROCESSING TO GET TO ONE FORMAT REGARDLESS OF METHOD 
 
-#MAY NEED EXTRA POSTPROCESSING TO GET TO ONE FORMAT REGARDLESS OF METHOD 
+source("postprocess_metilene.R")
 
-system2(
-    command = "gzip",
-    args = c("-c", shQuote(bed_file)),
-    stdout = output_file_path
+postprocess_methylasso(
+    input_file = metil_out_file,
+    output_file = output_file_path
 )
 
-unlink(bed_file)
 unlink(input_dir, recursive = TRUE)
