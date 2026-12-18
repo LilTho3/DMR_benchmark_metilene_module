@@ -11,7 +11,7 @@ postprocess_metilene <- function(input_file, output_file) {
 	#Columns natively exported by methylasso: 
 	#chr <tab> start <tab> stop <tab> q-value <tab> mean difference: mean g1 - mean g2 <tab> #CpGs <tab> p (MWU) <tab> p (2D KS) <tab> mean g1 <tab> mean g2
     # Select and reorder the columns
-    colnames(df) <- c("chr", "start", "stop, "q_value", "mean_diff", "nb_CpGs", "p_MWU", "p_2D_KS", "mean_g1", "mean_g2")
+    colnames(df) <- c("chr", "start", "stop", "q_value", "mean_diff", "nb_CpGs", "p_MWU", "p_2D_KS", "mean_g1", "mean_g2")
     df <- df[, c(
         "chr", "start", "stop",
         "mean_diff", "q_value", "nb_CpGs"
