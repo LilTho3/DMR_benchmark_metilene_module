@@ -21,7 +21,7 @@ postprocess_metilene <- function(input_file, output_file) {
     # Rename columns
     colnames(df) <- c(
         "chr", "start", "stop",
-        "delta_M", "p_value", "nb_CpGs"
+        "delta", "p_value", "numC"
     )
 
     # Save as a BED file
