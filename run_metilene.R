@@ -70,7 +70,7 @@ system2(
 
 source("postprocess_metilene.R")
 
-postprocess_methylasso(
+postprocess_metilene(
     input_file = metil_out_file,
     output_file = output_file_path
 )
